@@ -1,6 +1,6 @@
 """
 Grouped Bar Chart
-================
+-----------------
 This example shows a grouped bar chart.
 """
 # category: bar charts
