@@ -2,7 +2,7 @@
 
 import pytest
 
-import altair as alt
+import altair.vegalite.v2 as alt
 
 
 @pytest.fixture
