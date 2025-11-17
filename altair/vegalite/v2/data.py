@@ -2,7 +2,13 @@ from ...utils import PluginRegistry
 from ..data import (MaxRowsError, curry, default_data_transformer, limit_rows,
                     pipe, sample, to_csv, to_json, to_values)
 
-ENTRY_POINT_GROUP = 'altair.vegalite.v2.data_transformer'
+
+#==============================================================================
+# VegaLite 1 data transformers
+#==============================================================================
+
+
+ENTRY_POINT_GROUP = 'altair.vegalite.v2.data_transformer'  # type: str
 
 
 data_transformers = PluginRegistry(entry_point_group=ENTRY_POINT_GROUP)  # type: PluginRegistry
