@@ -1,11 +1,9 @@
 import jsonschema
 import pytest
 
-from .. import SchemaBase, schemaclass, Undefined
-from ..schemapi import UndefinedType
+from ..schemapi import UndefinedType, SchemaBase, Undefined
 
 
-@schemaclass
 class MySchema(SchemaBase):
     _schema = {
         'definitions': {
@@ -23,18 +21,17 @@ class MySchema(SchemaBase):
         }
     }
 
-@schemaclass
+
 class StringMapping(SchemaBase):
     _schema = {'$ref': '#/definitions/StringMapping'}
     _rootschema = MySchema._schema
 
-@schemaclass
+
 class StringArray(SchemaBase):
     _schema = {'$ref': '#/definitions/StringArray'}
     _rootschema = MySchema._schema
 
 
-@schemaclass
 class Derived(SchemaBase):
     _schema = {
         'definitions': {
@@ -56,24 +53,20 @@ class Derived(SchemaBase):
     }
 
 
-@schemaclass
 class Foo(SchemaBase):
     _schema = {"$ref": "#/definitions/Foo"}
     _rootschema = Derived._schema
 
 
-@schemaclass
 class Bar(SchemaBase):
     _schema = {"$ref": "#/definitions/Bar"}
     _rootschema = Derived._schema
 
 
-@schemaclass
 class SimpleUnion(SchemaBase):
     _schema = {'anyOf' : [{'type': 'integer'}, {'type': 'string'}]}
 
 
-@schemaclass
 class DefinitionUnion(SchemaBase):
     _schema = {
         "anyOf": [
@@ -84,7 +77,6 @@ class DefinitionUnion(SchemaBase):
     _rootschema = Derived._schema
 
 
-@schemaclass
 class SimpleArray(SchemaBase):
     _schema = {
         'type': 'array',
@@ -94,7 +86,6 @@ class SimpleArray(SchemaBase):
     }
 
 
-@schemaclass(property_map=True)
 class InvalidProperties(SchemaBase):
     _schema = {
         'type': 'object',
@@ -128,7 +119,7 @@ def test_construct_multifaceted_schema():
 def test_schema_cases():
     assert Derived(a=4, b='yo').to_dict() == {'a': 4, 'b': 'yo'}
     assert Derived(a=4, c={'d': 'hey'}).to_dict() == {'a': 4, 'c': {'d': 'hey'}}
-    assert Derived(a=4, b='5', c=Foo('val')).to_dict() == {'a': 4, 'b': '5', 'c': {'d': 'val'}}
+    assert Derived(a=4, b='5', c=Foo(d='val')).to_dict() == {'a': 4, 'b': '5', 'c': {'d': 'val'}}
     assert Foo(d='hello', f=4).to_dict() == {'d': 'hello', 'f': 4}
 
     assert Derived().to_dict() == {}
@@ -239,4 +230,3 @@ def test_copy():
     assert mydct['a']['foo'] == 'baz'
     assert mydct['b'] == dct['b']
     assert mydct['c'] == dct['c']
-    
